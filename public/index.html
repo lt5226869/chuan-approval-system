@@ -6,7 +6,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<title>CHUAN根本试点期资产审核表 v8</title>
+<title>CHUAN根本试点期资产审核表 v9</title>
 <style>
 /* ── Reset & Variables ── */
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -504,6 +504,20 @@ function demoApi(method, path, body) {
     const roleLabel = assignedRole === 'approver' ? '审批人' : '流程发起人';
     return { ok: true, message: body.action === 'approve' ? '已通过，角色：' + roleLabel : '已拒绝' };
   }
+  // PUT /api/admin/users/:id — 修改已审核用户角色
+  const adminUserMatch = path.match(/^\/api\/admin\/users\/(\d+)$/);
+  if (adminUserMatch && method === 'PUT') {
+    const uid = parseInt(adminUserMatch[1]);
+    const { role } = body;
+    if (!['initiator', 'approver', 'admin'].includes(role)) return { error: '无效的角色类型' };
+    const idx = users.findIndex(u => u.id === uid);
+    if (idx === -1) return { error: '用户不存在' };
+    if (users[idx].phone === ADMIN) return { error: '不能修改超级管理员的角色' };
+    users[idx].role = role;
+    demoSave('users', users);
+    const roleNames = { admin: '管理员', approver: '审批人', initiator: '流程发起人' };
+    return { ok: true, message: '已将 ' + users[idx].name + ' 的角色修改为「' + (roleNames[role] || '未知') + '」' };
+  }
 
   // Projects
   if (path === '/api/projects' && method === 'GET') {
@@ -616,7 +630,7 @@ function renderAuth(msg, type) {
   render(`
     <div class="auth-page">
       <div class="auth-logo">CHUAN根本试点期资产审核表</div>
-      <div class="auth-sub" style="color:var(--c-blue);font-weight:600">v8 · 试点期投资审批管理系统</div>
+      <div class="auth-sub" style="color:var(--c-blue);font-weight:600">v9 · 试点期投资审批管理系统</div>
       <div class="auth-card">
         <div class="auth-tabs">
           <button class="auth-tab ${authMode==='login'?'active':''}" onclick="switchAuthTab('login')">登录</button>
@@ -1369,11 +1383,19 @@ function renderAdmin(pending, pendingCount, allUsers) {
         <div class="admin-section">
           <div class="admin-title">👥 已审核用户（${allUsers.length}）</div>
           ${allUsers.length ? allUsers.map(u => `
-            <div class="user-row">
+            <div class="user-row" style="flex-wrap:wrap">
               <div class="user-avatar" style="background:${u.status==='approved'?'#0050FF':'#DC3545'}">${esc(u.name).charAt(0)}</div>
-              <div class="user-info">
+              <div class="user-info" style="flex:1">
                 <div class="user-name">${esc(u.name)} ${u.phone===ADMIN?'👑':''}</div>
-                <div class="user-phone">📱 ${esc(u.phone)} · ${u.status==='approved'?'✅已通过':'❌已拒绝'} · ${roleLabel(u.role)}</div>
+                <div class="user-phone">📱 ${esc(u.phone)} · ${u.status==='approved'?'✅已通过':'❌已拒绝'}</div>
+              </div>
+              <div style="width:100%;margin-top:8px;display:flex;gap:8px;align-items:center;${u.phone===ADMIN?'opacity:0.5;pointer-events:none':''}">
+                <span style="font-size:12px;color:var(--c-text2);white-space:nowrap">角色：</span>
+                <select class="fg-input" id="editRole_${u.id}" style="flex:1;height:34px;font-size:12px;padding:0 8px;appearance:auto" onchange="updateUserRole(${u.id},'${esc(u.phone)}','${esc(u.name).replace(/'/g,"\\'")}')">
+                  <option value="initiator" ${u.role==='initiator'?'selected':''}>📝 流程发起人</option>
+                  <option value="approver" ${u.role==='approver'?'selected':''}>🔐 审批人</option>
+                  <option value="admin" ${u.role==='admin'?'selected':''}>👑 管理员</option>
+                </select>
               </div>
             </div>
           `).join('') : '<div class="empty-state">暂无用户</div>'}
@@ -1398,6 +1420,22 @@ async function reviewUser(phone, action) {
     toast(action === 'approve' ? '已通过审核（' + (assignedRole === 'approver' ? '审批人' : '流程发起人') + '）' : '已拒绝');
     loadAdmin();
   } catch (e) { toast(e.message); }
+}
+
+async function updateUserRole(id, phone, name) {
+  const roleSelect = document.getElementById('editRole_' + id);
+  if (!roleSelect) return;
+  const newRole = roleSelect.value;
+  if (!confirm('确定将 ' + name + '（' + phone + '）的角色修改为「' + (newRole==='admin'?'管理员':newRole==='approver'?'审批人':'流程发起人') + '」？')) {
+    // 恢复原来的选项
+    loadAdmin();
+    return;
+  }
+  try {
+    await api('PUT', '/api/admin/users/' + id, { role: newRole });
+    toast('角色修改成功！');
+    loadAdmin();
+  } catch (e) { toast(e.message); loadAdmin(); }
 }
 
 // ── Esc ──

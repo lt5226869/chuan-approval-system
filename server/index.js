@@ -225,6 +225,29 @@ app.get('/api/admin/users', auth, adminOnly, async (req, res) => {
   } catch (e) { res.status(500).json({ error: '服务器错误: ' + e.message }); }
 });
 
+// 修改已审核用户的权限角色
+app.put('/api/admin/users/:id', auth, adminOnly, async (req, res) => {
+  try {
+    const { role } = req.body;
+    if (!['initiator', 'approver', 'admin'].includes(role)) {
+      return res.status(400).json({ error: '无效的角色类型' });
+    }
+
+    const check = await pool.query('SELECT id, phone, name, role, status FROM users WHERE id = $1', [req.params.id]);
+    if (check.rows.length === 0) return res.status(404).json({ error: '用户不存在' });
+
+    const user = check.rows[0];
+    if (user.status !== 'approved') return res.status(400).json({ error: '只能修改已审核通过的用户' });
+    if (user.phone === ADMIN_PHONE) return res.status(400).json({ error: '不能修改超级管理员的角色' });
+    if (user.role === role) return res.status(400).json({ error: '角色未改变' });
+
+    await pool.query('UPDATE users SET role = $1, updated_at = NOW() WHERE id = $2', [role, req.params.id]);
+
+    const roleNames = { admin: '管理员', approver: '审批人', initiator: '流程发起人' };
+    res.json({ ok: true, message: `已将 ${user.name} 的角色修改为「${roleNames[role]}」` });
+  } catch (e) { res.status(500).json({ error: '服务器错误: ' + e.message }); }
+});
+
 // 审核用户（通过/拒绝，通过时可分配角色）
 app.post('/api/admin/review-user', auth, adminOnly, async (req, res) => {
   try {
