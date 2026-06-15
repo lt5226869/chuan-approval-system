@@ -128,22 +128,35 @@ if (SUPABASE_URL && SUPABASE_SERVICE_KEY) {
 
 // 初始化 Storage Bucket
 async function initStorage() {
-  if (!supabase) return;
+  if (!supabase) {
+    console.log('⚠️ Supabase Storage 未配置，文件上传不可用');
+    return;
+  }
   try {
-    const { data: buckets } = await supabase.storage.listBuckets();
+    const { data: buckets, error: listError } = await supabase.storage.listBuckets();
+    if (listError) {
+      console.error('⚠️ 列出 Storage bucket 失败:', listError.message);
+      supabase = null; // 标记不可用，回退到本地模式
+      return;
+    }
     const hasUploads = buckets?.some(b => b.name === 'uploads');
     if (!hasUploads) {
       const { error } = await supabase.storage.createBucket('uploads', {
         public: true,
         fileSizeLimit: 20971520 // 20MB
       });
-      if (error) throw error;
+      if (error) {
+        console.error('⚠️ 创建 Storage bucket 失败:', error.message);
+        supabase = null; // 标记不可用
+        return;
+      }
       console.log('✅ Storage bucket "uploads" 已创建');
     } else {
       console.log('✅ Storage bucket "uploads" 已存在');
     }
   } catch (err) {
-    console.error('⚠️ Storage bucket 初始化失败:', err.message);
+    console.error('⚠️ Storage bucket 初始化异常:', err.message);
+    supabase = null; // 标记不可用，回退
   }
 }
 
@@ -153,7 +166,7 @@ const upload = multer({ storage, limits: { fileSize: 20 * 1024 * 1024 } });
 
 // 上传到 Supabase Storage 的辅助函数
 async function uploadToStorage(file, folder = '') {
-  if (!supabase) throw new Error('Supabase Storage 未配置');
+  if (!supabase) throw new Error('文件存储服务未就绪，请联系管理员');
   const ext = path.extname(file.originalname);
   const safeName = folder
     ? `${folder}/${Date.now()}-${Math.round(Math.random() * 1E9)}${ext}`
@@ -161,15 +174,15 @@ async function uploadToStorage(file, folder = '') {
 
   const { data, error } = await supabase.storage
     .from('uploads')
-    .upload(safeName, file.buffer, { contentType: file.mimetype });
+    .upload(safeName, file.buffer, { contentType: file.mimetype, upsert: true });
 
-  if (error) throw error;
+  if (error) throw new Error('上传失败: ' + error.message);
 
-  const { data: { publicUrl } } = supabase.storage
+  const { data: urlData } = supabase.storage
     .from('uploads')
     .getPublicUrl(safeName);
 
-  return publicUrl;
+  return urlData.publicUrl;
 }
 
 // JWT 认证中间件

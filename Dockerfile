@@ -1,4 +1,4 @@
-FROM node:20-slim
+FROM node:22-slim
 
 WORKDIR /app
 
@@ -7,10 +7,8 @@ RUN npm ci --production
 
 COPY . .
 
-# 创建上传目录
-RUN mkdir -p server/uploads
-
 ENV PORT=3000
 EXPOSE 3000
 
-CMD ["node", "server/index.js"]
+# 捕获启动错误
+CMD ["node", "--unhandled-rejections=strict", "server/index.js"]
