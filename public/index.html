@@ -6,27 +6,30 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<title>CHUAN根本试点期资产审核表 v9</title>
+<title>CHUAN根本试点期资产审核表</title>
 <style>
-/* ── Reset & Variables ── */
+/* ── Reset & Variables · 暖瓷白 ── */
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
-  --c-dark:#020B1C; --c-blue:#0050FF; --c-light:#EDF2FC;
-  --c-white:#FFFFFF; --c-red:#DC3545; --c-green:#28A745;
-  --c-text:#020B1C; --c-text2:#6B7A8F; --c-border:#D5DDE8;
-  --radius-sm:4px; --radius:12px; --radius-lg:16px; --radius-xl:24px;
-  --max-w:480px; --shadow:0 2px 12px rgba(0,0,0,.08);
+  --c-bg:#F5F0EB; --c-card:#FFFFFF; --c-primary:#5B7EE0;
+  --c-primary-light:#EEF2FB; --c-red:#E05555; --c-green:#4CAF6E;
+  --c-text:#2D2D2D; --c-text2:#A8A29E; --c-text3:#C4BFBA;
+  --c-border:#EBE5DF; --c-border-strong:#DCD5CE;
+  --radius-sm:6px; --radius:14px; --radius-lg:18px; --radius-xl:24px;
+  --max-w:480px; --shadow:0 1px 6px rgba(0,0,0,.04); --shadow-md:0 2px 12px rgba(0,0,0,.06);
+  --shadow-lg:0 4px 24px rgba(0,0,0,.08);
+  --safe-bottom:env(safe-area-inset-bottom,12px);
 }
 body{
   font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;
-  background:#E8ECF4; color:var(--c-text); font-size:14px; line-height:1.6;
+  background:#EAE4DE; color:var(--c-text); font-size:14px; line-height:1.6;
   display:flex; justify-content:center; min-height:100vh;
 }
 /* Desktop wrapper */
 .app-wrap{
   width:100%; max-width:var(--max-w); min-height:100vh;
-  background:var(--c-light); position:relative; overflow:hidden;
-  box-shadow:0 0 40px rgba(0,0,0,.12);
+  background:var(--c-bg); position:relative; overflow:hidden;
+  box-shadow:0 0 40px rgba(0,0,0,.08);
 }
 @media(min-width:769px){
   body{padding:20px 0;align-items:flex-start}
@@ -36,206 +39,209 @@ body{
 /* ── Auth Pages ── */
 .auth-page{
   display:flex;flex-direction:column;align-items:center;justify-content:center;
-  min-height:100vh;padding:40px 28px;
+  min-height:100vh;padding:40px 28px;background:var(--c-bg);
 }
-.auth-logo{font-size:20px;font-weight:800;color:var(--c-dark);margin-bottom:8px;text-align:center}
-.auth-sub{font-size:13px;color:var(--c-text2);margin-bottom:36px}
+.auth-logo{font-size:22px;font-weight:700;color:var(--c-text);margin-bottom:4px;text-align:center;letter-spacing:-0.3px}
+.auth-sub{font-size:13px;color:var(--c-text2);margin-bottom:36px;letter-spacing:0.5px}
 .auth-card{
-  width:100%;max-width:380px;background:#fff;border-radius:var(--radius-lg);
-  padding:32px 24px;box-shadow:var(--shadow);
+  width:100%;max-width:380px;background:var(--c-card);border-radius:var(--radius-lg);
+  padding:32px 24px;box-shadow:var(--shadow-md);
 }
-.auth-tabs{display:flex;gap:0;margin-bottom:28px;border-bottom:2px solid var(--c-light)}
+.auth-tabs{display:flex;gap:0;margin-bottom:28px;border-bottom:1.5px solid var(--c-border)}
 .auth-tab{
-  flex:1;text-align:center;padding:12px 0;font-size:16px;font-weight:600;
+  flex:1;text-align:center;padding:12px 0;font-size:15px;font-weight:600;
   color:var(--c-text2);cursor:pointer;border:none;background:none;
-  border-bottom:2px solid transparent;margin-bottom:-2px;transition:all .2s;
+  border-bottom:2px solid transparent;margin-bottom:-1.5px;transition:all .25s;
 }
-.auth-tab.active{color:var(--c-blue);border-bottom-color:var(--c-blue)}
-.form-group{margin-bottom:18px}
-.fg-label{display:block;font-size:13px;font-weight:600;color:var(--c-text);margin-bottom:6px}
+.auth-tab.active{color:var(--c-primary);border-bottom-color:var(--c-primary)}
+.form-group{margin-bottom:16px}
+.fg-label{display:block;font-size:12px;font-weight:600;color:var(--c-text2);margin-bottom:6px;text-transform:uppercase;letter-spacing:0.5px}
 .fg-input{
   width:100%;height:48px;border:1.5px solid var(--c-border);border-radius:var(--radius);
-  padding:0 14px;font-size:15px;color:var(--c-text);background:var(--c-light);
-  outline:none;transition:border .2s;
+  padding:0 14px;font-size:15px;color:var(--c-text);background:var(--c-bg);
+  outline:none;transition:all .25s;-webkit-appearance:none;
 }
-.fg-input:focus{border-color:var(--c-blue)}
+.fg-input:focus{border-color:var(--c-primary);background:var(--c-card);box-shadow:0 0 0 3px var(--c-primary-light)}
 .btn-primary{
-  width:100%;height:48px;border:none;border-radius:var(--radius);background:var(--c-blue);
-  color:#fff;font-size:16px;font-weight:700;cursor:pointer;transition:opacity .2s;
+  width:100%;height:48px;border:none;border-radius:var(--radius);background:var(--c-primary);
+  color:#fff;font-size:15px;font-weight:600;cursor:pointer;transition:all .25s;
 }
-.btn-primary:active{opacity:.85}
-.btn-primary:disabled{opacity:.5;cursor:not-allowed}
-.auth-msg{text-align:center;font-size:13px;margin-top:14px;padding:10px;border-radius:var(--radius-sm)}
-.auth-msg.success{background:#D4EDDA;color:#155724}
-.auth-msg.error{background:#F8D7DA;color:#721C24}
-.auth-msg.info{background:#D1ECF1;color:#0C5460}
+.btn-primary:active{opacity:.85;transform:scale(.98)}
+.btn-primary:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.auth-msg{text-align:center;font-size:13px;margin-top:14px;padding:10px 14px;border-radius:var(--radius-sm)}
+.auth-msg.success{background:#E8F5EE;color:#2E7D4A}
+.auth-msg.error{background:#FDF0F0;color:#C0392B}
+.auth-msg.info{background:#EDF2FB;color:#3B5998}
 
 /* ── Main App Layout ── */
 .app-screen{display:none;flex-direction:column;height:100vh;overflow:hidden}
 .app-screen.active{display:flex}
 @media(min-width:769px){.app-screen{height:calc(100vh - 40px)}}
 
-/* Status Bar */
-.status-bar{
-  display:flex;justify-content:space-between;align-items:center;
-  background:var(--c-dark);color:#fff;padding:8px 20px 6px;
-  font-size:12px;font-weight:600;height:40px;flex-shrink:0;
-}
-
-/* Nav Bar */
+/* ── Clean Nav Bar (no dark bar, no fake time) ── */
 .nav-bar{
-  display:flex;align-items:center;background:var(--c-dark);color:#fff;
-  padding:12px 16px;gap:12px;height:48px;flex-shrink:0;
+  display:flex;align-items:center;background:var(--c-bg);
+  padding:16px 20px 12px;gap:12px;flex-shrink:0;
+  border-bottom:1px solid transparent;
 }
 .nav-back{
-  width:32px;height:32px;display:flex;align-items:center;justify-content:center;
-  font-size:20px;cursor:pointer;border-radius:50%;transition:background .2s;
+  width:36px;height:36px;display:flex;align-items:center;justify-content:center;
+  font-size:22px;cursor:pointer;border-radius:50%;transition:all .2s;
+  color:var(--c-text);flex-shrink:0;
 }
-.nav-back:hover{background:rgba(255,255,255,.1)}
-.nav-title{flex:1;font-size:17px;font-weight:700;text-align:center}
-.nav-action{font-size:14px;color:rgba(255,255,255,.8);cursor:pointer;padding:4px 8px}
+.nav-back:active{background:var(--c-border);transform:scale(.95)}
+.nav-title{flex:1;font-size:17px;font-weight:700;text-align:center;color:var(--c-text);letter-spacing:-0.2px}
+.nav-action{font-size:14px;color:var(--c-text2);cursor:pointer;padding:6px 10px;border-radius:var(--radius);transition:all .2s}
+.nav-action:active{background:var(--c-border)}
 
-/* Bottom Tabs */
+/* ── Floating Bottom Capsule ── */
 .bottom-tabs{
-  display:flex;background:var(--c-dark);padding:8px 0 env(safe-area-inset-bottom,8px);
-  flex-shrink:0;height:60px;
+  flex-shrink:0;display:flex;justify-content:center;padding:0 16px var(--safe-bottom);
+}
+.bottom-capsule{
+  display:flex;background:var(--c-card);border-radius:20px;
+  box-shadow:0 2px 16px rgba(0,0,0,.06), 0 1px 3px rgba(0,0,0,.04);
+  padding:4px;gap:2px;width:100%;
 }
 .tab-item{
   flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
-  cursor:pointer;color:rgba(255,255,255,.45);font-size:11px;gap:4px;
-  transition:color .2s;
+  cursor:pointer;color:var(--c-text3);font-size:11px;gap:3px;padding:8px 4px;
+  border-radius:16px;transition:all .25s;font-weight:600;
 }
-.tab-item.active{color:var(--c-blue)}
-.tab-icon{font-size:22px}
+.tab-item.active{color:var(--c-primary);background:var(--c-primary-light)}
+.tab-icon{font-size:20px;line-height:1}
 
 /* ── Screen 1: Home ── */
-.home-scroll{flex:1;overflow-y:auto;padding:16px 16px 0}
+.home-scroll{flex:1;overflow-y:auto;padding:8px 16px 0}
 .stats-row{display:flex;gap:10px;margin-bottom:16px}
 .stat-card{
-  flex:1;background:var(--c-white);border-radius:var(--radius-lg);
-  padding:16px 12px;text-align:center;box-shadow:var(--shadow);
+  flex:1;background:var(--c-card);border-radius:var(--radius-lg);
+  padding:14px 10px;text-align:center;border:1px solid var(--c-border);
 }
-.stat-num{font-size:24px;font-weight:800;color:var(--c-dark);line-height:1.2}
-.stat-label{font-size:11px;color:var(--c-text2);margin-top:2px}
+.stat-num{font-size:26px;font-weight:700;color:var(--c-text);line-height:1.2;letter-spacing:-0.5px}
+.stat-label{font-size:11px;color:var(--c-text2);margin-top:2px;font-weight:500}
 
-.filter-row{display:flex;gap:8px;margin-bottom:14px;overflow-x:auto;padding-bottom:4px}
+.filter-row{display:flex;gap:8px;margin-bottom:14px;overflow-x:auto;padding-bottom:2px}
 .filter-chip{
-  padding:7px 16px;border-radius:20px;font-size:13px;font-weight:600;white-space:nowrap;
-  border:1.5px solid var(--c-border);background:var(--c-white);color:var(--c-text2);
-  cursor:pointer;transition:all .2s;
+  padding:8px 18px;border-radius:20px;font-size:13px;font-weight:600;white-space:nowrap;
+  border:none;background:var(--c-card);color:var(--c-text2);
+  cursor:pointer;transition:all .25s;
 }
-.filter-chip.active{border-color:var(--c-blue);background:rgba(0,80,255,.08);color:var(--c-blue)}
+.filter-chip.active{background:var(--c-text);color:var(--c-card)}
 
 .project-card{
-  background:var(--c-white);border-radius:var(--radius-lg);padding:18px 16px;
-  margin-bottom:12px;box-shadow:var(--shadow);cursor:pointer;transition:transform .15s;
+  background:var(--c-card);border-radius:var(--radius-lg);padding:18px 16px;
+  margin-bottom:10px;border:1px solid var(--c-border);cursor:pointer;transition:all .2s;
 }
-.project-card:active{transform:scale(.98)}
+.project-card:active{transform:scale(.985);border-color:var(--c-border-strong)}
 .pc-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px}
-.pc-name{font-size:16px;font-weight:700;color:var(--c-dark);flex:1;line-height:1.3}
+.pc-name{font-size:16px;font-weight:700;color:var(--c-text);flex:1;line-height:1.3}
 .pc-status{
-  font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;white-space:nowrap;margin-left:10px
+  font-size:11px;font-weight:600;padding:4px 10px;border-radius:20px;white-space:nowrap;margin-left:10px
 }
-.pc-status.submitted{background:rgba(0,80,255,.1);color:var(--c-blue)}
-.pc-status.approved{background:rgba(40,167,69,.1);color:var(--c-green)}
-.pc-status.rejected{background:rgba(220,53,69,.1);color:var(--c-red)}
-.pc-status.in_loan{background:rgba(0,80,255,.1);color:var(--c-blue)}
-.pc-status.completed{background:rgba(40,167,69,.1);color:var(--c-green)}
+.pc-status.submitted{background:var(--c-primary-light);color:var(--c-primary)}
+.pc-status.approved{background:#E8F5EE;color:var(--c-green)}
+.pc-status.rejected{background:#FDF0F0;color:var(--c-red)}
+.pc-status.in_loan{background:var(--c-primary-light);color:var(--c-primary)}
+.pc-status.completed{background:#E8F5EE;color:var(--c-green)}
 .pc-meta{display:flex;gap:18px;font-size:12px;color:var(--c-text2);margin-bottom:12px}
 .pc-meta span{display:flex;align-items:center;gap:4px}
 .pc-footer{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--c-text2)}
-.pc-amount{font-size:15px;font-weight:800;color:var(--c-blue)}
-.progress-bar{flex:1;height:4px;background:var(--c-light);border-radius:2px;margin:10px 0 8px;overflow:hidden}
-.progress-fill{height:100%;background:var(--c-blue);border-radius:2px;transition:width .3s}
-.step-labels{display:flex;justify-content:space-between;font-size:11px;color:var(--c-text2)}
+.pc-amount{font-size:16px;font-weight:700;color:var(--c-primary);letter-spacing:-0.3px}
+.progress-bar{flex:1;height:3px;background:var(--c-border);border-radius:2px;margin:10px 0 8px;overflow:hidden}
+.progress-fill{height:100%;background:var(--c-primary);border-radius:2px;transition:width .3s}
+.step-labels{display:flex;justify-content:space-between;font-size:10px;color:var(--c-text3);font-weight:500}
 
 /* ── Screen 2-5: Form Pages ── */
-.form-scroll{flex:1;overflow-y:auto;padding:16px}
+.form-scroll{flex:1;overflow-y:auto;padding:12px 16px}
 .section{margin-bottom:20px}
-.sec-title{font-size:16px;font-weight:700;color:var(--c-dark);margin-bottom:12px;display:flex;align-items:center;gap:6px}
-.sec-title::before{content:'';width:3px;height:16px;background:var(--c-blue);border-radius:2px}
+.sec-title{font-size:15px;font-weight:700;color:var(--c-text);margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.sec-title::before{content:'';width:3px;height:14px;background:var(--c-primary);border-radius:2px}
 .fg-textarea{
   width:100%;min-height:100px;border:1.5px solid var(--c-border);border-radius:var(--radius);
-  padding:12px 14px;font-size:14px;color:var(--c-text);background:var(--c-light);
+  padding:12px 14px;font-size:14px;color:var(--c-text);background:var(--c-bg);
   outline:none;resize:vertical;font-family:inherit;
 }
-.fg-textarea:focus{border-color:var(--c-blue)}
+.fg-textarea:focus{border-color:var(--c-primary);background:var(--c-card);box-shadow:0 0 0 3px var(--c-primary-light)}
 
 /* Project Header Card */
 .proj-header-card{
-  background:var(--c-dark);border-radius:var(--radius-lg);padding:22px 18px;margin-bottom:16px;
+  background:var(--c-card);border-radius:var(--radius-lg);padding:20px 18px;margin-bottom:16px;
+  border:1px solid var(--c-border);
 }
-.ph-name{font-size:18px;font-weight:800;color:#fff;margin-bottom:10px}
+.ph-name{font-size:18px;font-weight:700;color:var(--c-text);margin-bottom:10px;letter-spacing:-0.3px}
 .ph-tags{display:flex;flex-wrap:wrap;gap:8px}
 .ph-tag{
-  font-size:12px;color:rgba(255,255,255,.7);background:rgba(255,255,255,.1);
-  padding:3px 10px;border-radius:20px;
+  font-size:12px;color:var(--c-text2);background:var(--c-bg);
+  padding:4px 12px;border-radius:20px;font-weight:500;
 }
 
 /* File Row */
 .file-row{
-  display:flex;align-items:center;gap:12px;padding:14px 12px;background:var(--c-white);
-  border-radius:var(--radius);margin-bottom:8px;border:1.5px solid var(--c-border);
+  display:flex;align-items:center;gap:12px;padding:14px 12px;background:var(--c-card);
+  border-radius:var(--radius);margin-bottom:8px;border:1px solid var(--c-border);
 }
 .file-icon{
   width:40px;height:40px;border-radius:var(--radius-sm);display:flex;align-items:center;
-  justify-content:center;font-size:18px;font-weight:700;color:#fff;flex-shrink:0;
+  justify-content:center;font-size:11px;font-weight:700;color:#fff;flex-shrink:0;letter-spacing:0.5px;
 }
-.file-icon.pdf{background:#E74C3C}
-.file-icon.xlsx{background:#27AE60}
-.file-icon.doc{background:#2980B9}
-.file-icon.img{background:#8E44AD}
+.file-icon.pdf{background:#E05555}
+.file-icon.xlsx{background:#4CAF6E}
+.file-icon.doc{background:#5B7EE0}
+.file-icon.img{background:#9B6FDF}
 .file-info{flex:1;min-width:0}
-.file-name{font-size:14px;font-weight:600;color:var(--c-dark);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.file-name{font-size:14px;font-weight:600;color:var(--c-text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .file-size{font-size:12px;color:var(--c-text2)}
-.file-act{font-size:20px;cursor:pointer;color:var(--c-blue);padding:4px;flex-shrink:0}
+.file-act{font-size:20px;cursor:pointer;color:var(--c-primary);padding:4px;flex-shrink:0}
 
 /* Amount Display */
-.amount-display{text-align:center;padding:20px;background:var(--c-white);border-radius:var(--radius-lg);margin-bottom:14px}
-.amount-currency{font-size:16px;color:var(--c-blue);font-weight:700}
-.amount-value{font-size:36px;font-weight:800;color:var(--c-blue);line-height:1.2}
+.amount-display{text-align:center;padding:20px;background:var(--c-card);border-radius:var(--radius-lg);margin-bottom:14px;border:1px solid var(--c-border)}
+.amount-currency{font-size:14px;color:var(--c-primary);font-weight:600}
+.amount-value{font-size:36px;font-weight:700;color:var(--c-primary);line-height:1.2;letter-spacing:-1px}
 .amount-cn{font-size:13px;color:var(--c-text2);margin-top:4px}
 
 /* Decision Buttons */
 .decision-row{display:flex;gap:12px;margin-top:16px}
 .btn-approve{
-  flex:2;height:48px;border:none;border-radius:var(--radius);background:var(--c-blue);
-  color:#fff;font-size:16px;font-weight:700;cursor:pointer;
+  flex:2;height:48px;border:none;border-radius:var(--radius);background:var(--c-primary);
+  color:#fff;font-size:15px;font-weight:600;cursor:pointer;transition:all .2s;
 }
+.btn-approve:active{opacity:.85;transform:scale(.98)}
 .btn-reject{
-  flex:1;height:48px;border:2px solid var(--c-dark);border-radius:var(--radius);
-  background:var(--c-white);color:var(--c-dark);font-size:15px;font-weight:700;cursor:pointer;
+  flex:1;height:48px;border:2px solid var(--c-border-strong);border-radius:var(--radius);
+  background:var(--c-card);color:var(--c-text);font-size:15px;font-weight:600;cursor:pointer;transition:all .2s;
 }
+.btn-reject:active{background:var(--c-bg)}
 .btn-delete{
-  height:40px;padding:0 18px;border:2px solid #dc3545;border-radius:var(--radius);
-  background:var(--c-white);color:#dc3545;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap;
+  height:40px;padding:0 18px;border:2px solid var(--c-red);border-radius:var(--radius);
+  background:var(--c-card);color:var(--c-red);font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap;
 }
-.btn-delete:active{background:#ffebee}
+.btn-delete:active{background:#FDF0F0}
 
 /* Banner */
 .banner{
   padding:18px 16px;border-radius:var(--radius-lg);margin-bottom:16px;display:flex;align-items:center;gap:14px
 }
-.banner-reject{background:var(--c-dark);color:#fff}
-.banner-pass{background:var(--c-dark);color:#fff}
+.banner-reject{background:#FDF0F0;color:var(--c-red);border:1px solid #F5D0D0}
+.banner-pass{background:#E8F5EE;color:var(--c-green);border:1px solid #C5E4D0}
 .banner-icon{
   width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;
   font-size:22px;flex-shrink:0
 }
-.banner-icon.reject{background:rgba(255,255,255,.15)}
-.banner-icon.pass{background:rgba(255,255,255,.15)}
+.banner-icon.reject{background:var(--c-card)}
+.banner-icon.pass{background:var(--c-card)}
 .banner-title{font-size:15px;font-weight:700}
 .banner-sub{font-size:13px;opacity:.7;margin-top:2px}
 
 /* Upload Zone */
 .upload-zone{
-  border:2px dashed var(--c-border);border-radius:var(--radius-lg);
-  padding:28px 20px;text-align:center;cursor:pointer;background:var(--c-white);
-  transition:border .2s;margin-bottom:12px
+  border:2px dashed var(--c-border-strong);border-radius:var(--radius-lg);
+  padding:28px 20px;text-align:center;cursor:pointer;background:var(--c-card);
+  transition:all .25s;margin-bottom:12px
 }
-.upload-zone:hover,.upload-zone:active{border-color:var(--c-blue)}
-.upload-icon{font-size:36px;margin-bottom:8px;color:var(--c-blue)}
-.upload-text{font-size:14px;font-weight:600;color:var(--c-blue)}
+.upload-zone:active{border-color:var(--c-primary);background:var(--c-primary-light)}
+.upload-icon{font-size:36px;margin-bottom:8px;color:var(--c-primary)}
+.upload-text{font-size:14px;font-weight:600;color:var(--c-primary)}
 .upload-hint{font-size:12px;color:var(--c-text2);margin-top:4px}
 
 /* Preview Images */
@@ -243,7 +249,7 @@ body{
 .preview-item{
   width:80px;height:80px;border-radius:var(--radius);border:1.5px solid var(--c-border);
   display:flex;align-items:center;justify-content:center;font-size:12px;
-  color:var(--c-text2);position:relative;background:var(--c-white)
+  color:var(--c-text2);position:relative;background:var(--c-card)
 }
 .preview-item .remove-btn{
   position:absolute;top:-6px;right:-6px;width:20px;height:20px;border-radius:50%;
@@ -255,62 +261,63 @@ body{
 .timeline{margin-top:8px}
 .tl-item{display:flex;gap:12px;padding-bottom:16px;position:relative}
 .tl-dot{
-  width:12px;height:12px;border-radius:50%;background:var(--c-blue);
+  width:10px;height:10px;border-radius:50%;background:var(--c-primary);
   flex-shrink:0;margin-top:5px;position:relative;z-index:1
 }
-.tl-dot.done{background:var(--c-blue)}
-.tl-dot.current{background:var(--c-blue);box-shadow:0 0 0 4px rgba(0,80,255,.2)}
+.tl-dot.done{background:var(--c-primary)}
+.tl-dot.current{background:var(--c-primary);box-shadow:0 0 0 4px var(--c-primary-light)}
 .tl-item:not(:last-child)::after{
-  content:'';position:absolute;left:5px;top:20px;width:2px;
+  content:'';position:absolute;left:4px;top:18px;width:2px;
   height:calc(100% - 8px);background:var(--c-border);
 }
 .tl-action{font-size:14px;font-weight:600;color:var(--c-text)}
 .tl-date{font-size:12px;color:var(--c-text2);margin-top:2px}
-.tl-remark{font-size:12px;color:var(--c-red);margin-top:2px;font-style:italic}
+.tl-remark{font-size:12px;color:var(--c-red);margin-top:2px}
 
 /* ── Admin Panel ── */
 .admin-page{display:none;flex-direction:column;height:100vh;overflow:hidden}
 .admin-page.active{display:flex}
-.admin-scroll{flex:1;overflow-y:auto;padding:16px}
-.admin-section{margin-bottom:20px}
-.admin-title{font-size:16px;font-weight:700;color:var(--c-dark);margin-bottom:12px}
+.admin-scroll{flex:1;overflow-y:auto;padding:12px 16px}
+.admin-section{margin-bottom:22px}
+.admin-title{font-size:15px;font-weight:700;color:var(--c-text);margin-bottom:12px;display:flex;align-items:center;gap:6px}
 .user-row{
-  display:flex;align-items:center;gap:12px;padding:14px;background:var(--c-white);
-  border-radius:var(--radius-lg);margin-bottom:10px;box-shadow:var(--shadow)
+  display:flex;align-items:center;gap:12px;padding:14px;background:var(--c-card);
+  border-radius:var(--radius-lg);margin-bottom:10px;border:1px solid var(--c-border)
 }
 .user-avatar{
-  width:42px;height:42px;border-radius:50%;background:var(--c-dark);
-  color:#fff;display:flex;align-items:center;justify-content:center;
+  width:42px;height:42px;border-radius:50%;background:var(--c-text);
+  color:var(--c-card);display:flex;align-items:center;justify-content:center;
   font-size:16px;font-weight:700;flex-shrink:0
 }
 .user-info{flex:1;min-width:0}
-.user-name{font-size:15px;font-weight:600;color:var(--c-dark)}
+.user-name{font-size:15px;font-weight:600;color:var(--c-text)}
 .user-phone{font-size:12px;color:var(--c-text2)}
 .user-date{font-size:11px;color:var(--c-text2)}
 .user-actions{display:flex;gap:8px}
 .btn-sm{
-  padding:7px 16px;border-radius:20px;font-size:13px;font-weight:600;border:none;cursor:pointer
+  padding:7px 16px;border-radius:20px;font-size:13px;font-weight:600;border:none;cursor:pointer;transition:all .2s
 }
-.btn-sm.approve{background:var(--c-blue);color:#fff}
+.btn-sm.approve{background:var(--c-primary);color:#fff}
 .btn-sm.reject{background:var(--c-red);color:#fff}
+.btn-sm:active{transform:scale(.95)}
 
-.empty-state{text-align:center;padding:40px 20px;color:var(--c-text2);font-size:14px}
+.empty-state{text-align:center;padding:40px 20px;color:var(--c-text3);font-size:14px}
 
 /* ── Toast ── */
 .toast{
   position:fixed;top:20px;left:50%;transform:translateX(-50%);z-index:9999;
-  background:var(--c-dark);color:#fff;padding:12px 24px;border-radius:24px;
-  font-size:14px;font-weight:600;opacity:0;transition:opacity .3s;pointer-events:none;
-  box-shadow:0 4px 20px rgba(0,0,0,.3);
+  background:var(--c-text);color:var(--c-card);padding:12px 24px;border-radius:24px;
+  font-size:13px;font-weight:600;opacity:0;transition:opacity .3s;pointer-events:none;
+  box-shadow:var(--shadow-lg);
 }
 .toast.show{opacity:1}
 
 /* ── Responsive ── */
 @media(min-width:769px){
-  .app-wrap{border-radius:24px}
+  .app-wrap{border-radius:28px}
   .stats-row{gap:12px}
-  .stat-card{padding:20px 16px}
-  .stat-num{font-size:28px}
+  .stat-card{padding:18px 14px}
+  .stat-num{font-size:30px}
   .project-card{padding:22px 20px}
   .pc-name{font-size:17px}
 }
@@ -630,7 +637,7 @@ function renderAuth(msg, type) {
   render(`
     <div class="auth-page">
       <div class="auth-logo">CHUAN根本试点期资产审核表</div>
-      <div class="auth-sub" style="color:var(--c-blue);font-weight:600">v9 · 试点期投资审批管理系统</div>
+      <div class="auth-sub" style="color:var(--c-text2)">试点期投资审批管理系统</div>
       <div class="auth-card">
         <div class="auth-tabs">
           <button class="auth-tab ${authMode==='login'?'active':''}" onclick="switchAuthTab('login')">登录</button>
@@ -764,24 +771,21 @@ async function renderHome() {
       </div>
       <div class="progress-bar"><div class="progress-fill" style="width:${progress}%"></div></div>
       <div class="step-labels">
-        ${steps.map((s,i)=>`<span style="color:${i*25<=progress?'var(--c-blue)':''}">${s}</span>`).join('')}
+        ${steps.map((s,i)=>`<span style="color:${i*25<=progress?'var(--c-primary)':''}">${s}</span>`).join('')}
       </div>
     </div>`;
   }).join('') : '<div class="empty-state">暂无项目<br><span style="font-size:12px">点击底部「+」发起审批</span></div>';
 
   render(`
     <div class="app-screen active">
-      <div class="status-bar"><span>9:41</span><span>●●●●○ 🔋</span></div>
       <div class="nav-bar">
         <span class="nav-title">CHUAN根本试点期资产审核表</span>
-        ${S.user?.role==='admin'?`<span class="nav-action" onclick="showScreen('admin')">⚙️</span>`:''}
-        ${S.user?.role==='approver'?`<span class="nav-action" style="font-size:12px;background:rgba(0,80,255,.2);padding:4px 10px;border-radius:12px">🔐审批人</span>`:''}
-        ${S.user?.role==='initiator'?`<span class="nav-action" style="font-size:12px;background:rgba(255,255,255,.1);padding:4px 10px;border-radius:12px">📝发起人</span>`:''}
+        ${S.user?.role==='admin'?`<span class="nav-action" onclick="showScreen('admin')">管理</span>`:''}
       </div>
       <div class="home-scroll">
         <div class="stats-row">
           <div class="stat-card"><div class="stat-num">${S.stats.total||0}</div><div class="stat-label">全部项目</div></div>
-          <div class="stat-card"><div class="stat-num" style="color:var(--c-blue)">${S.stats.pending||0}</div><div class="stat-label">审批中</div></div>
+          <div class="stat-card"><div class="stat-num" style="color:var(--c-primary)">${S.stats.pending||0}</div><div class="stat-label">审批中</div></div>
           <div class="stat-card"><div class="stat-num" style="color:var(--c-green)">${S.stats.approved||0}</div><div class="stat-label">已通过</div></div>
         </div>
         <div class="filter-row">${filtHTML}</div>
@@ -789,10 +793,11 @@ async function renderHome() {
         <div style="height:20px"></div>
       </div>
       <div class="bottom-tabs">
-        <div class="tab-item active" onclick="showScreen('home')"><span class="tab-icon">🏠</span>首页</div>
-        <div class="tab-item" onclick="showScreen('submit')"><span class="tab-icon">＋</span>发起</div>
-        <div class="tab-item" onclick="showScreen('home')"><span class="tab-icon">📋</span>审批</div>
-        <div class="tab-item" onclick="logout()"><span class="tab-icon">🔚</span>退出</div>
+        <div class="bottom-capsule">
+          <div class="tab-item active" onclick="showScreen('home')"><span class="tab-icon">◉</span>项目</div>
+          <div class="tab-item" onclick="showScreen('submit')"><span class="tab-icon">＋</span>发起</div>
+          <div class="tab-item" onclick="logout()"><span class="tab-icon">↩</span>退出</div>
+        </div>
       </div>
     </div>
   `);
@@ -819,7 +824,6 @@ async function openProject(id) {
 function renderSubmit() {
   render(`
     <div class="app-screen active">
-      <div class="status-bar"><span>9:41</span><span>●●●●○ 🔋</span></div>
       <div class="nav-bar">
         <span class="nav-back" onclick="showScreen('home')">←</span>
         <span class="nav-title">发起审批申请</span>
@@ -834,7 +838,7 @@ function renderSubmit() {
           </div>
           <div class="form-group">
             <label class="fg-label">投资金额（万元）</label>
-            <input class="fg-input" id="subAmt" type="number" placeholder="请输入投资金额" style="font-size:24px;font-weight:700;color:var(--c-blue)">
+            <input class="fg-input" id="subAmt" type="number" placeholder="请输入投资金额" style="font-size:24px;font-weight:700;color:var(--c-primary)">
           </div>
           <div class="form-group">
             <label class="fg-label">前4个月OTA回款总额（万元）</label>
@@ -1012,7 +1016,6 @@ function renderDetail(p) {
 
   render(`
     <div class="app-screen active">
-      <div class="status-bar"><span>14:30</span><span>●●●●○ 🔋</span></div>
       <div class="nav-bar">
         <span class="nav-back" onclick="showScreen('home')">←</span>
         <span class="nav-title">审批详情</span>
@@ -1029,7 +1032,7 @@ function renderDetail(p) {
 
         <div class="section">
           <div class="sec-title">项目说明</div>
-          <p style="font-size:14px;line-height:1.7;color:var(--c-text);background:var(--c-white);padding:14px;border-radius:var(--radius)">${esc(p.description||'暂无说明')}</p>
+          <p style="font-size:14px;line-height:1.7;color:var(--c-text);background:var(--c-card);padding:14px;border-radius:var(--radius)">${esc(p.description||'暂无说明')}</p>
         </div>
 
         <div class="amount-display">
@@ -1044,13 +1047,13 @@ function renderDetail(p) {
             <div class="file-row">
               <div class="file-icon ${f.name?.endsWith('.pdf')?'pdf':f.name?.endsWith('.xlsx')||f.name?.endsWith('.xls')?'xlsx':'doc'}">${(f.name||'').split('.').pop()?.toUpperCase()||'?'}</div>
               <div class="file-info"><div class="file-name">${esc(f.name||'')}</div><div class="file-size">${esc(f.size||'')}</div></div>
-              <span class="file-act" style="font-size:13px;color:var(--c-blue);cursor:pointer" onclick="downloadFile(S.currentProject.files[${i}])">下载</span>
+              <span class="file-act" style="font-size:13px;color:var(--c-primary);cursor:pointer" onclick="downloadFile(S.currentProject.files[${i}])">下载</span>
             </div>
           `).join('')}
         </div>
 
         ${canReview ? `
-        <div class="section" style="border:1.5px solid var(--c-blue);border-radius:var(--radius-lg);padding:16px;background:#fff">
+        <div class="section" style="border:1.5px solid var(--c-primary);border-radius:var(--radius-lg);padding:16px;background:var(--c-card)">
           <div class="sec-title">审批决策</div>
           <div class="form-group">
             <label class="fg-label">审批意见</label>
@@ -1079,13 +1082,13 @@ function renderDetail(p) {
           </div>
         </div>
         ${S.user?.role === 'admin' ? `
-        <div class="section" style="border:1.5px solid #dc3545;border-radius:var(--radius-lg);padding:16px;background:#fff">
+        <div class="section" style="border:1.5px solid var(--c-red);border-radius:var(--radius-lg);padding:16px;background:var(--c-card)">
           <div style="display:flex;align-items:center;justify-content:space-between">
             <div>
-              <div style="font-weight:700;color:#dc3545;margin-bottom:2px">⚠️ 危险操作</div>
+              <div style="font-weight:700;color:var(--c-red);margin-bottom:2px">⚠️ 危险操作</div>
               <div style="font-size:12px;color:var(--c-text2)">删除后不可恢复</div>
             </div>
-            <button class="btn-delete" onclick="confirmDelete()">🗑 删除项目</button>
+            <button class="btn-delete" onclick="confirmDelete()">删除项目</button>
           </div>
         </div>
         ` : ''}
@@ -1145,7 +1148,6 @@ function renderRevise(p) {
   S.currentProject = p;
   render(`
     <div class="app-screen active">
-      <div class="status-bar"><span>15:10</span><span>●●●●○ 🔋</span></div>
       <div class="nav-bar">
         <span class="nav-back" onclick="showScreen('home')">←</span>
         <span class="nav-title">退回修改重提</span>
@@ -1162,14 +1164,14 @@ function renderRevise(p) {
 
         <div class="section">
           <div class="sec-title">项目信息</div>
-          <div style="background:var(--c-white);padding:14px;border-radius:var(--radius);margin-bottom:14px;font-size:14px;font-weight:600">${esc(p.name)}</div>
+          <div style="background:var(--c-card);padding:14px;border-radius:var(--radius);margin-bottom:14px;font-size:14px;font-weight:600">${esc(p.name)}</div>
         </div>
 
         <div class="section">
           <div class="sec-title">修改投资金额</div>
           <div class="form-group">
             <label class="fg-label">原金额：¥${(p.amount/10000).toFixed(0)}万元</label>
-            <input class="fg-input" id="revAmt" type="number" placeholder="请输入新金额（万元）" value="${(p.amount/10000).toFixed(0)}" style="font-size:20px;font-weight:700;color:var(--c-blue);border-color:var(--c-blue)">
+            <input class="fg-input" id="revAmt" type="number" placeholder="请输入新金额（万元）" value="${(p.amount/10000).toFixed(0)}" style="font-size:20px;font-weight:700;color:var(--c-primary);border-color:var(--c-primary)">
           </div>
           <div class="form-group">
             <label class="fg-label">前4个月OTA回款总额（万元）</label>
@@ -1179,13 +1181,13 @@ function renderRevise(p) {
 
         <button class="btn-primary" onclick="doResubmit()" style="margin-bottom:30px">重新提交审批</button>
         ${S.user?.role === 'admin' ? `
-        <div class="section" style="border:1.5px solid #dc3545;border-radius:var(--radius-lg);padding:16px;background:#fff">
+        <div class="section" style="border:1.5px solid var(--c-red);border-radius:var(--radius-lg);padding:16px;background:var(--c-card)">
           <div style="display:flex;align-items:center;justify-content:space-between">
             <div>
-              <div style="font-weight:700;color:#dc3545;margin-bottom:2px">⚠️ 危险操作</div>
+              <div style="font-weight:700;color:var(--c-red);margin-bottom:2px">⚠️ 危险操作</div>
               <div style="font-size:12px;color:var(--c-text2)">删除后不可恢复</div>
             </div>
-            <button class="btn-delete" onclick="confirmDelete()">🗑 删除项目</button>
+            <button class="btn-delete" onclick="confirmDelete()">删除项目</button>
           </div>
         </div>
         ` : ''}
@@ -1217,7 +1219,6 @@ function renderVoucher(p) {
 
   render(`
     <div class="app-screen active">
-      <div class="status-bar"><span>15:25</span><span>●●●●○ 🔋</span></div>
       <div class="nav-bar">
         <span class="nav-back" onclick="showScreen('home')">←</span>
         <span class="nav-title">放款凭证</span>
@@ -1254,7 +1255,7 @@ function renderVoucher(p) {
           <div class="sec-title">已上传凭证（${voucherImages.length}个）</div>
           <div class="preview-grid">
             ${voucherImages.map((img,i)=>`
-              <div class="preview-item" style="background:#EDF2FC;font-size:11px;text-align:center;padding:10px">
+              <div class="preview-item" style="background:var(--c-primary-light);font-size:11px;text-align:center;padding:10px">
                 📄<br>${esc(img.name||'凭证'+(i+1))}<br><span style="font-size:10px">${esc(img.size||'')}</span>
               </div>
             `).join('')}
@@ -1264,7 +1265,7 @@ function renderVoucher(p) {
 
         ${!isCompleted ? `
         <button class="btn-primary" onclick="doUploadVouchers()">上传凭证</button>
-        <button class="btn-approve" onclick="doCompleteLoan()" style="margin-top:12px;margin-bottom:30px;width:100%;background:var(--c-dark)">确认放款完成</button>
+        <button class="btn-approve" onclick="doCompleteLoan()" style="margin-top:12px;margin-bottom:30px;width:100%;background:var(--c-text)">确认放款完成</button>
         ` : ''}
 
         <div class="section" style="margin-top:16px">
@@ -1282,13 +1283,13 @@ function renderVoucher(p) {
           </div>
         </div>
         ${S.user?.role === 'admin' ? `
-        <div class="section" style="border:1.5px solid #dc3545;border-radius:var(--radius-lg);padding:16px;background:#fff">
+        <div class="section" style="border:1.5px solid var(--c-red);border-radius:var(--radius-lg);padding:16px;background:var(--c-card)">
           <div style="display:flex;align-items:center;justify-content:space-between">
             <div>
-              <div style="font-weight:700;color:#dc3545;margin-bottom:2px">⚠️ 危险操作</div>
+              <div style="font-weight:700;color:var(--c-red);margin-bottom:2px">⚠️ 危险操作</div>
               <div style="font-size:12px;color:var(--c-text2)">删除后不可恢复</div>
             </div>
-            <button class="btn-delete" onclick="confirmDelete()">🗑 删除项目</button>
+            <button class="btn-delete" onclick="confirmDelete()">删除项目</button>
           </div>
         </div>
         ` : ''}
@@ -1351,7 +1352,6 @@ function renderAdmin(pending, pendingCount, allUsers) {
 
   render(`
     <div class="app-screen active">
-      <div class="status-bar"><span>9:41</span><span>●●●●○ 🔋</span></div>
       <div class="nav-bar">
         <span class="nav-back" onclick="showScreen('home')">←</span>
         <span class="nav-title">管理员控制台</span>
@@ -1384,7 +1384,7 @@ function renderAdmin(pending, pendingCount, allUsers) {
           <div class="admin-title">👥 已审核用户（${allUsers.length}）</div>
           ${allUsers.length ? allUsers.map(u => `
             <div class="user-row" style="flex-wrap:wrap">
-              <div class="user-avatar" style="background:${u.status==='approved'?'#0050FF':'#DC3545'}">${esc(u.name).charAt(0)}</div>
+              <div class="user-avatar" style="background:${u.status==='approved'?'var(--c-primary)':'var(--c-red)'}">${esc(u.name).charAt(0)}</div>
               <div class="user-info" style="flex:1">
                 <div class="user-name">${esc(u.name)} ${u.phone===ADMIN?'👑':''}</div>
                 <div class="user-phone">📱 ${esc(u.phone)} · ${u.status==='approved'?'✅已通过':'❌已拒绝'}</div>
@@ -1404,9 +1404,11 @@ function renderAdmin(pending, pendingCount, allUsers) {
         <button class="btn-primary" onclick="showScreen('home')" style="margin-bottom:20px">返回首页</button>
       </div>
       <div class="bottom-tabs">
-        <div class="tab-item active" onclick="showScreen('admin')"><span class="tab-icon">⚙️</span>管理</div>
-        <div class="tab-item" onclick="showScreen('home')"><span class="tab-icon">🏠</span>首页</div>
-        <div class="tab-item" onclick="logout()"><span class="tab-icon">🔚</span>退出</div>
+        <div class="bottom-capsule">
+          <div class="tab-item" onclick="showScreen('home')"><span class="tab-icon">◉</span>项目</div>
+          <div class="tab-item active" onclick="showScreen('admin')"><span class="tab-icon">◎</span>管理</div>
+          <div class="tab-item" onclick="logout()"><span class="tab-icon">↩</span>退出</div>
+        </div>
       </div>
     </div>
   `);
