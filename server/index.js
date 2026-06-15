@@ -5,12 +5,15 @@ const { Pool } = require('pg');
 const path = require('path');
 const fs = require('fs');
 const multer = require('multer');
+const { createClient } = require('@supabase/supabase-js');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 const JWT_SECRET = process.env.JWT_SECRET || 'chuan-approval-secret-key-2026';
 const ADMIN_PHONE = '18618330399';
 const DATABASE_URL = process.env.DATABASE_URL;
+const SUPABASE_URL = process.env.SUPABASE_URL || '';
+const SUPABASE_SERVICE_KEY = process.env.SUPABASE_SERVICE_KEY || '';
 
 // ── 数据库初始化 ──────────────────────────────────
 if (!DATABASE_URL) {
@@ -116,19 +119,58 @@ async function initDB() {
 app.use(express.json());
 app.use(express.static(path.join(__dirname, '..', 'public')));
 
-// 文件上传配置
-const uploadDir = path.join(__dirname, 'uploads');
-fs.mkdirSync(uploadDir, { recursive: true });
-const storage = multer.diskStorage({
-  destination: (req, file, cb) => cb(null, uploadDir),
-  filename: (req, file, cb) => {
-    const ext = path.extname(file.originalname);
-    const safeName = Date.now() + '-' + Math.round(Math.random() * 1E9) + ext;
-    cb(null, safeName);
+// Supabase Storage 客户端
+let supabase = null;
+if (SUPABASE_URL && SUPABASE_SERVICE_KEY) {
+  supabase = createClient(SUPABASE_URL, SUPABASE_SERVICE_KEY);
+  console.log('✅ Supabase Storage 已连接');
+}
+
+// 初始化 Storage Bucket
+async function initStorage() {
+  if (!supabase) return;
+  try {
+    const { data: buckets } = await supabase.storage.listBuckets();
+    const hasUploads = buckets?.some(b => b.name === 'uploads');
+    if (!hasUploads) {
+      const { error } = await supabase.storage.createBucket('uploads', {
+        public: true,
+        fileSizeLimit: 20971520 // 20MB
+      });
+      if (error) throw error;
+      console.log('✅ Storage bucket "uploads" 已创建');
+    } else {
+      console.log('✅ Storage bucket "uploads" 已存在');
+    }
+  } catch (err) {
+    console.error('⚠️ Storage bucket 初始化失败:', err.message);
   }
-});
+}
+
+// 文件上传配置（内存存储，直接传到 Supabase Storage）
+const storage = multer.memoryStorage();
 const upload = multer({ storage, limits: { fileSize: 20 * 1024 * 1024 } });
-app.use('/uploads', express.static(uploadDir));
+
+// 上传到 Supabase Storage 的辅助函数
+async function uploadToStorage(file, folder = '') {
+  if (!supabase) throw new Error('Supabase Storage 未配置');
+  const ext = path.extname(file.originalname);
+  const safeName = folder
+    ? `${folder}/${Date.now()}-${Math.round(Math.random() * 1E9)}${ext}`
+    : `${Date.now()}-${Math.round(Math.random() * 1E9)}${ext}`;
+
+  const { data, error } = await supabase.storage
+    .from('uploads')
+    .upload(safeName, file.buffer, { contentType: file.mimetype });
+
+  if (error) throw error;
+
+  const { data: { publicUrl } } = supabase.storage
+    .from('uploads')
+    .getPublicUrl(safeName);
+
+  return publicUrl;
+}
 
 // JWT 认证中间件
 function auth(req, res, next) {
@@ -422,12 +464,20 @@ app.post('/api/projects/:id/voucher', auth, upload.array('vouchers', 9), async (
     const now = new Date().toISOString().slice(0, 16).replace('T', ' ');
     const existing = JSON.parse(project.voucher_images || '[]');
 
-    const newImages = (req.files || []).map(f => ({
-      name: f.originalname,
-      path: '/uploads/' + f.filename,
-      size: (f.size / 1024 / 1024).toFixed(1) + 'MB',
-      uploaded_at: now
-    }));
+    const newImages = [];
+    for (const f of (req.files || [])) {
+      try {
+        const publicUrl = await uploadToStorage(f, 'vouchers');
+        newImages.push({
+          name: f.originalname,
+          path: publicUrl,
+          size: (f.size / 1024 / 1024).toFixed(1) + 'MB',
+          uploaded_at: now
+        });
+      } catch (uploadErr) {
+        console.error('凭证上传失败:', f.originalname, uploadErr.message);
+      }
+    }
     const allImages = [...existing, ...newImages];
 
     if (allImages.length > 0 && !timeline.some(t => t.action === '上传放款凭证')) {
@@ -468,10 +518,15 @@ app.delete('/api/projects/:id', auth, async (req, res) => {
   } catch (e) { res.status(500).json({ error: '服务器错误: ' + e.message }); }
 });
 
-// 文件上传
-app.post('/api/upload', auth, upload.single('file'), (req, res) => {
+// 文件上传（→ Supabase Storage）
+app.post('/api/upload', auth, upload.single('file'), async (req, res) => {
   if (!req.file) return res.status(400).json({ error: '请选择文件' });
-  res.json({ ok: true, file: { name: req.file.originalname, size: (req.file.size / 1024 / 1024).toFixed(1) + 'MB', path: '/uploads/' + req.file.filename } });
+  try {
+    const publicUrl = await uploadToStorage(req.file);
+    res.json({ ok: true, file: { name: req.file.originalname, size: (req.file.size / 1024 / 1024).toFixed(1) + 'MB', path: publicUrl } });
+  } catch (e) {
+    res.status(500).json({ error: '文件上传失败: ' + e.message });
+  }
 });
 
 // ── 静态文件回退 ────────────────────────────────
@@ -481,6 +536,8 @@ app.get('*', (req, res) => {
 
 // ── 启动 ────────────────────────────────────────
 initDB().then(() => {
+  return initStorage();
+}).then(() => {
   app.listen(PORT, () => {
     console.log(`🚀 CHUAN审批系统已启动: http://localhost:${PORT}`);
     console.log(`👑 管理员: ${ADMIN_PHONE} / admin123`);
